@@ -300,8 +300,8 @@ export default function ProductList({ showToast }) {
             <option value="name-asc">Sort: Name (A-Z)</option>
             <option value="per-pc-low">Per Piece (Low to High)</option>
             <option value="per-pc-high">Per Piece (High to Low)</option>
-            <option value="stock-wise-high">Total Stock (High to Low)</option>
-            <option value="stock-wise-low">Total Stock (Low to High)</option>
+            <option value="stock-wise-high">Total Value (High to Low)</option>
+            <option value="stock-wise-low">Total Value (Low to High)</option>
           </select>
         </div>
 
