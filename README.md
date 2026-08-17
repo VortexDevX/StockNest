@@ -1,147 +1,130 @@
-# StockNest
+# StockNest | Modern Inventory & Product Management System
 
-StockNest is a beginner-friendly Product Management System built to demonstrate essential MERN concepts without unnecessary complexity. It is suitable for a college project, portfolio piece, or MERN viva demonstration.
+<p align="center">
+  <img src="client/public/logo.png" alt="StockNest Logo" width="120" style="border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" />
+</p>
 
-## Features
+<p align="center">
+  A clean, modern, and responsive MERN stack inventory management application with real-time stock adjustment, live analytics, and seamless theme support.
+</p>
 
-- Add products with name, price, category, stock, image URL, and description
-- View products in responsive product cards
-- Edit or delete existing products
-- Search products by name
-- Filter products by category
-- Sort products by newest, name, price, or stock quantity
-- Backend-powered pagination (six products per page)
-- Inventory summary for product count, total stock, low stock, and out-of-stock items
-- Low-stock warning for products with 1–5 units remaining
-- Dark-mode toggle that remembers the selected theme
-- Basic username/password registration and login with protected product APIs
-- Private product collections: each user can access only their own products
-- Product validation on both frontend and backend
-- Out-of-stock display and image fallback placeholder
-- Seed script with 10 realistic demo products and matching product photos
+---
+
+## Key Features
+
+- **Quick Stock Stepper (`+` / `−`)**: One-click stock increment/decrement directly on product cards with optimistic UI updates and live database synchronization.
+- **Dynamic KPI Dashboard**: Real-time aggregation analysis tracking **Total Products**, **Total Units**, **Total Inventory Value (₹)**, **Low Stock items (≤5)**, and **Out of Stock items (0)**.
+- **Modern SVG Icons**: Powered by [`lucide-react`](https://lucide.dev/) for crisp, scalable icons across navigation, cards, form controls, and feedback toasts.
+- **9 Products Per Page Pagination**: Responsive 3×3 grid layout with page navigation and loading skeleton placeholders.
+- **Live Image Preview**: Real-time image validation and preview card when adding or editing products.
+- **Smart Search & Filters**: Search products by name with an instant clear button (`✕`), filter by category, sort by price/stock/name/newest, and one-click filter reset (`RotateCcw`).
+- **Dark & Light Mode**: Built-in theme switcher with persistent local storage preferences.
+- **Secure Authentication**: JWT-based login and registration with private per-user product catalogs and password visibility toggling (`Eye` / `EyeOff`).
+
+---
 
 ## Tech Stack
 
-| Part     | Technology                            |
-| -------- | ------------------------------------- |
-| Frontend | React, Vite, Axios, React Router, CSS |
-| Backend  | Node.js, Express.js                   |
-| Database | MongoDB, Mongoose                     |
+| Component | Technologies & Libraries |
+| :--- | :--- |
+| **Frontend** | React 18, Vite 6, React Router v7, Lucide React, Axios, Vanilla CSS |
+| **Backend** | Node.js, Express.js, JSON Web Tokens (JWT), Bcrypt.js |
+| **Database** | MongoDB, Mongoose (with aggregation pipelines) |
+
+---
 
 ## Project Structure
 
 ```text
 StockNest/
-├── client/                 # React + Vite frontend
+├── client/                     # React + Vite frontend
+│   ├── public/
+│   │   ├── logo.png            # Official StockNest brand logo
+│   │   └── favicon.png         # Tab favicon
 │   └── src/
-│       ├── components/     # Navbar, product card, pagination
-│       └── pages/          # Product list and add/edit form
-├── server/                 # Express + MongoDB backend
-│   ├── config/             # Database connection
-│   ├── controllers/        # Product CRUD logic
-│   ├── models/             # Mongoose Product model
-│   ├── routes/             # API routes
-│   └── seedProducts.js     # Dummy product data
-└── package.json
+│       ├── components/         # Navbar, ProductCard, Pagination, Toast
+│       ├── pages/              # ProductList, ProductForm, AuthPage
+│       ├── api.js              # Axios client with JWT interceptor
+│       ├── index.css           # Core typography, tokens & component styles
+│       └── enhancements.css    # KPI cards, auth, toasts & dark mode theme
+├── server/                     # Express + MongoDB backend
+│   ├── config/                 # Database connection (Mongoose)
+│   ├── controllers/            # Product CRUD & Aggregation controllers
+│   ├── middleware/             # JWT authentication middleware
+│   ├── models/                 # Product & User Mongoose models
+│   ├── routes/                 # Express API routes
+│   └── server.js               # Application entry point
+└── package.json                # Project-wide script orchestrator
 ```
 
-## Prerequisites
+---
 
-Install these before starting:
+## Getting Started
 
-- [Node.js](https://nodejs.org/)
-- MongoDB Community Server running locally, or a MongoDB Atlas account
+### Prerequisites
 
-## Installation
+- [Node.js](https://nodejs.org/) (v18 or newer recommended)
+- [MongoDB](https://www.mongodb.com/) (running locally on port 27017 or a MongoDB Atlas URI)
 
-1. Install all project packages from the project root:
+### Installation & Run
 
+1. **Install all dependencies** (both server and client):
    ```bash
    npm run install-all
    ```
 
-2. Create `server/.env` and add your database connection. For local MongoDB:
-
+2. **Configure Environment Variables**:
+   Create a `server/.env` file with your configuration:
    ```env
    PORT=5000
    MONGO_URI=mongodb://127.0.0.1:27017/stocknest
-   JWT_SECRET=choose_a_long_random_secret
+   JWT_SECRET=your_super_secret_jwt_key_here
    ```
 
-   For MongoDB Atlas, use the value from `server/.env.example` as a guide.
+3. **Start the Application**:
+   - Start the backend server (runs on `http://localhost:5000`):
+     ```bash
+     npm run server
+     ```
+   - Start the frontend client in a separate terminal (runs on `http://localhost:5173`):
+     ```bash
+     npm run client
+     ```
 
-3. Start the backend in one terminal:
-
-   ```bash
-   npm run server
-   ```
-
-4. Start the frontend in a second terminal:
-
-   ```bash
-   npm run client
-   ```
-
-5. Open the URL printed by Vite—normally `http://localhost:5173`.
-
-## Add Demo Products
-
-With the MongoDB service running, use:
-
-```bash
-npm --prefix server run seed
-```
-
-The seed command adds 10 products with descriptions, prices, stock values, categories, and matching remote images. It never deletes existing records and safely skips a product if a product with the same name already exists.
-
-It also creates a demo account with all seeded products:
-
-```text
-Username: TEST
-Password: Test@123
-```
-
-New account passwords must be at least 8 characters and include uppercase, lowercase, a number, and a special character.
+---
 
 ## API Endpoints
 
-| Method | Endpoint             | Description                                                                        |
-| ------ | -------------------- | ---------------------------------------------------------------------------------- |
-| GET    | `/api/products`      | Get paginated products; supports `page`, `limit`, `search`, `category`, and `sort` |
-| GET    | `/api/products/:id`  | Get one product                                                                    |
-| POST   | `/api/products`      | Create a product                                                                   |
-| PUT    | `/api/products/:id`  | Update a product                                                                   |
-| DELETE | `/api/products/:id`  | Delete a product                                                                   |
-| POST   | `/api/auth/register` | Create an account with a username and password                                     |
-| POST   | `/api/auth/login`    | Log in and receive an access token                                                 |
+### Products (`/api/products`) — *Protected by JWT*
 
-### Example request body
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/products` | Get paginated products with aggregate analysis (`page`, `limit=9`, `search`, `category`, `sort`) |
+| `GET` | `/api/products/:id` | Fetch details of a single product |
+| `POST` | `/api/products` | Create a new product in the current user's inventory |
+| `PUT` | `/api/products/:id` | Update product details or adjust stock count |
+| `DELETE` | `/api/products/:id` | Delete a product from inventory |
 
-```json
-{
-  "name": "Wireless Mouse",
-  "price": 799,
-  "category": "Electronics",
-  "stock": 12,
-  "imageUrl": "https://example.com/mouse.jpg",
-  "description": "A compact wireless mouse for everyday work."
-}
-```
+### Authentication (`/api/auth`)
 
-## Useful Commands
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Register a new user with username and password |
+| `POST` | `/api/auth/login` | Authenticate user and receive a 7-day JWT token |
 
-| Command                         | Purpose                               |
-| ------------------------------- | ------------------------------------- |
-| `npm run install-all`           | Install frontend and backend packages |
-| `npm run server`                | Run the backend with Nodemon          |
-| `npm run client`                | Run the Vite frontend                 |
-| `npm --prefix server run seed`  | Add demo products                     |
-| `npm --prefix client run build` | Create a production frontend build    |
+---
 
-## Future Improvements
+## Useful Scripts
 
-Good beginner-to-intermediate additions include product sorting, low-stock warnings, a dashboard with inventory totals, CSV export, dark mode, and later, simple user authentication.
+| Command | Purpose |
+| :--- | :--- |
+| `npm run install-all` | Install all dependencies for both client and server |
+| `npm run server` | Start the backend development server with Nodemon |
+| `npm run client` | Start the Vite frontend development server |
+| `npm --prefix client run build` | Build the frontend production bundle |
+
+---
 
 ## License
 
-This project is for learning and portfolio use.
+This project is open source and available for learning and portfolio demonstrations.
