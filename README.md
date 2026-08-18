@@ -5,21 +5,23 @@
 </p>
 
 <p align="center">
-  A clean, modern, and responsive MERN stack inventory management application with real-time stock adjustment, live analytics, and seamless theme support.
+  A clean, modern, and responsive MERN stack inventory management application with an interactive onboarding showcase, real-time stock adjustment, live analytics, and seamless theme support.
 </p>
 
 ---
 
 ## Key Features
 
+- **Interactive Onboarding & Landing Page (`/`)**: High-converting showcase page with hero section, live interactive stepper preview, Bento feature grid, and 3-step walkthrough.
+- **Two-Column Split Authentication (`/login`)**: Left-hand feature showcase side-panel highlighting core platform values alongside a secure login/registration form with password toggle (`Eye` / `EyeOff`).
+- **Dedicated Inventory Catalog (`/inventory`)**: 9-product per page responsive 3×3 grid layout with page navigation, skeleton loaders, and debounced search.
 - **Quick Stock Stepper (`+` / `−`)**: One-click stock increment/decrement directly on product cards with optimistic UI updates and live database synchronization.
-- **Dynamic KPI Dashboard**: Real-time aggregation analysis tracking **Total Products**, **Total Units**, **Total Inventory Value (₹)**, **Low Stock items (≤5)**, and **Out of Stock items (0)**.
+- **Dynamic KPI Dashboard**: Real-time aggregation analysis tracking **Total Products**, **Total Units**, **Total Inventory Value (₹)**, **Avg. Piece Price**, **Low Stock items (≤5)**, and **Out of Stock items (0)**.
 - **Modern SVG Icons**: Powered by [`lucide-react`](https://lucide.dev/) for crisp, scalable icons across navigation, cards, form controls, and feedback toasts.
-- **9 Products Per Page Pagination**: Responsive 3×3 grid layout with page navigation and loading skeleton placeholders.
-- **Live Image Preview**: Real-time image validation and preview card when adding or editing products.
+- **Live Image Preview**: Real-time image validation and preview card when adding or editing products (`/add`, `/edit/:id`).
 - **Smart Search & Filters**: Search products by name with an instant clear button (`✕`), filter by category, sort by price/stock/name/newest, and one-click filter reset (`RotateCcw`).
 - **Dark & Light Mode**: Built-in theme switcher with persistent local storage preferences.
-- **Secure Authentication**: JWT-based login and registration with private per-user product catalogs and password visibility toggling (`Eye` / `EyeOff`).
+- **Secure Authentication**: JWT-based login and registration with private per-user product catalogs.
 
 ---
 
@@ -43,10 +45,10 @@ StockNest/
 │   │   └── favicon.png         # Tab favicon
 │   └── src/
 │       ├── components/         # Navbar, ProductCard, Pagination, Toast
-│       ├── pages/              # ProductList, ProductForm, AuthPage
+│       ├── pages/              # LandingPage, ProductList, ProductForm, AuthPage
 │       ├── api.js              # Axios client with JWT interceptor
 │       ├── index.css           # Core typography, tokens & component styles
-│       └── enhancements.css    # KPI cards, auth, toasts & dark mode theme
+│       └── enhancements.css    # Landing hero, bento grid, 2-col auth, KPI cards & theme
 ├── server/                     # Express + MongoDB backend
 │   ├── config/                 # Database connection (Mongoose)
 │   ├── controllers/            # Product CRUD & Aggregation controllers
@@ -93,6 +95,18 @@ StockNest/
 
 ---
 
+## Application Routes
+
+| Route | Access | Component & Description |
+| :--- | :--- | :--- |
+| `/` | Public | **LandingPage** — Onboarding hero, interactive card preview, bento features, 3-step guide |
+| `/inventory` | Protected | **ProductList** — Full product catalog with 6 KPI cards, search, filters & +/- steppers |
+| `/add` | Protected | **ProductForm** — Add new product with live image URL preview |
+| `/edit/:id` | Protected | **ProductForm** — Edit existing product details and stock |
+| `/login` | Public | **AuthPage** — 2-column layout (features showcase side panel + login/register form) |
+
+---
+
 ## API Endpoints
 
 ### Products (`/api/products`) — *Protected by JWT*
@@ -111,17 +125,6 @@ StockNest/
 | :--- | :--- | :--- |
 | `POST` | `/api/auth/register` | Register a new user with username and password |
 | `POST` | `/api/auth/login` | Authenticate user and receive a 7-day JWT token |
-
----
-
-## Useful Scripts
-
-| Command | Purpose |
-| :--- | :--- |
-| `npm run install-all` | Install all dependencies for both client and server |
-| `npm run server` | Start the backend development server with Nodemon |
-| `npm run client` | Start the Vite frontend development server |
-| `npm --prefix client run build` | Build the frontend production bundle |
 
 ---
 

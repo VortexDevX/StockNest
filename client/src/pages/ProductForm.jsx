@@ -96,7 +96,7 @@ export default function ProductForm({ showToast }) {
         await api.post('/products', payload);
         showToast('Product added to inventory successfully.', 'success');
       }
-      navigate('/');
+      navigate('/inventory');
     } catch (requestError) {
       setError(
         requestError.response?.data?.message ||
@@ -118,9 +118,9 @@ export default function ProductForm({ showToast }) {
   return (
     <section className="form-page">
       <div className="form-heading">
-        <Link to="/" className="back-link">
-          <ArrowLeft size={15} />
-          Back to Products
+        <Link to="/inventory" className="back-link">
+          <ArrowLeft size={14} />
+          <span>Back to Inventory</span>
         </Link>
         <h1>{editing ? 'Edit Product' : 'Add New Product'}</h1>
         <p>
@@ -163,7 +163,17 @@ export default function ProductForm({ showToast }) {
 
               <label>
                 Stock Quantity <span className="req">*</span>
-                <div className="stock-input-wrapper">
+                <div className="input-stepper-group">
+                  <button
+                    type="button"
+                    className="stepper-btn-side minus"
+                    onClick={() => adjustStock(-1)}
+                    disabled={Number(form.stock) <= 0}
+                    title="Decrease stock"
+                    aria-label="Decrease stock"
+                  >
+                    <Minus size={14} strokeWidth={2.5} />
+                  </button>
                   <input
                     name="stock"
                     type="number"
@@ -172,26 +182,17 @@ export default function ProductForm({ showToast }) {
                     onChange={handleChange}
                     placeholder="12"
                     required
+                    className="stepper-input-field mono"
                   />
-                  <div className="inline-stepper">
-                    <button
-                      type="button"
-                      onClick={() => adjustStock(-1)}
-                      disabled={Number(form.stock) <= 0}
-                      title="Decrease stock"
-                      aria-label="Decrease stock"
-                    >
-                      <Minus size={13} strokeWidth={2.5} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => adjustStock(1)}
-                      title="Increase stock"
-                      aria-label="Increase stock"
-                    >
-                      <Plus size={13} strokeWidth={2.5} />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    className="stepper-btn-side plus"
+                    onClick={() => adjustStock(1)}
+                    title="Increase stock"
+                    aria-label="Increase stock"
+                  >
+                    <Plus size={14} strokeWidth={2.5} />
+                  </button>
                 </div>
               </label>
             </div>
@@ -249,12 +250,12 @@ export default function ProductForm({ showToast }) {
                 <div className="preview-placeholder">
                   {previewError ? (
                     <>
-                      <ImageOff size={32} strokeWidth={1.5} />
+                      <ImageOff size={28} strokeWidth={1.5} />
                       <span>Invalid Image URL</span>
                     </>
                   ) : (
                     <>
-                      <ImageIcon size={32} strokeWidth={1.5} />
+                      <ImageIcon size={28} strokeWidth={1.5} />
                       <span>No image preview</span>
                     </>
                   )}
@@ -271,10 +272,10 @@ export default function ProductForm({ showToast }) {
           <button
             className="button secondary"
             type="button"
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/inventory')}
             disabled={submitting}
           >
-            <X size={15} />
+            <X size={14} />
             Cancel
           </button>
           <button className="button primary" type="submit" disabled={submitting}>
@@ -282,12 +283,12 @@ export default function ProductForm({ showToast }) {
               'Saving...'
             ) : editing ? (
               <>
-                <Save size={15} />
+                <Save size={14} />
                 Save Changes
               </>
             ) : (
               <>
-                <PlusCircle size={15} />
+                <PlusCircle size={14} />
                 Add Product
               </>
             )}
